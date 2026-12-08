@@ -4,11 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Colorado Springs Bed & Breakfast | Wildflower Bliss Lodge</title>
+  <title>Manitou Springs Bed & Breakfast | Wildflower Bliss Lodge</title>
   <meta name="description" content="A peaceful Colorado Springs bed and breakfast surrounded by wildflowers, mountains and a flowing creek.">
   <link  href="styles/styles.css" type="text/css" rel="stylesheet"> 
   <script src="scripts/script.js" defer></script>
   <script src="scripts/booking.js" defer></script>
+  <script src="scripts/countdown.js" defer></script>
+
 </head>
 
 <body>
@@ -18,7 +20,7 @@
     <nav class="nav-inner" aria-label="Main navigation">
       <a href="index.html" class="brand">
 	  <strong>Wildflower Bliss Lodge</strong>
-	  <span>Colorado Springs, Colorado</span>
+	  <span>Manitou Springs, Colorado</span>
 	  </a>
       <ul class="nav-links">
     <li><a href="index.html" aria-current="page">Home</a></li>
@@ -36,7 +38,7 @@
 <section class="hero" id="home">
       <div class="hero-content">
         <div class="hero-small"> 
-		A Colorado Springs Bed & Breakfast </div>
+		A Manitou Springs Bed & Breakfast </div>
         <h1>
 		 Wildflower<br>Bliss Lodge
 		</h1>
@@ -57,20 +59,16 @@
   <div class="container">
 
     <form class="booking-bar" id="quickBooking">
-
-      <div class="field">
-        <label for="checkin">Check In</label>
-        <input type="date" id="checkin" required>
-      </div>
-
-      <div class="field">
-        <label for="checkout">Check Out</label>
-        <input type="date" id="checkout" required>
-      </div>
-
-      <div class="field">
+      <h2 class="reservation-title">Reserve Your Stay</h2>
+      <div class="reservation-grid">
+        <fieldset>
+          <legend>Guest Information</legend>
+          <div class="field"><label for="guest-name">Full Name</label><input id="guest-name" name="fullName" autocomplete="name" required></div>
+          <div class="field"><label for="guest-email">Email</label><input type="email" id="guest-email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="guest-phone">Phone</label><input type="tel" id="guest-phone" name="phone" autocomplete="tel" required></div>
+          <div class="field">
         <label for="guests">Guests</label>
-        <select id="guests">
+        <select id="guests" name="guests">
 		  <option value="1">1 Guest</option>
 		  <option value="2" selected>2 Guests</option>
 		  <option value="3">3 Guests</option>
@@ -79,6 +77,39 @@
 		  <option value="6">6 Guests</option>
 		</select>
       </div>
+        </fieldset>
+        <fieldset>
+          <legend>Reservation Details</legend>
+          <div class="reservation-dates">
+            <div class="field">
+        <label for="checkin">Check In</label>
+        <input type="date" id="checkin" name="checkin" required>
+      </div>
+
+      <div class="field">
+        <label for="checkout">Check Out</label>
+        <input type="date" id="checkout" name="checkout" required>
+      </div>
+          </div>
+          <p class="reservation-times">Check-in at 3:00 PM · Check-out at 11:00 AM</p>
+          <div class="field">
+            <label for="booking-room">Select Room</label>
+            <select id="booking-room" name="room" required>
+              <option value="">Choose a room</option>
+              <option value="mountain-bloom">Mountain Bloom</option>
+              <option value="creekside-haven">Creekside Haven</option>
+              <option value="wildflower-nook">Wildflower Nook</option>
+            </select>
+          </div>
+          <div class="field"><label for="special-requests">Special Requests</label><textarea id="special-requests" name="specialRequests" rows="3"></textarea></div>
+        </fieldset>
+      </div>
+      <fieldset class="reservation-services">
+        <legend>Additional Services</legend>
+        <label><input type="checkbox" name="services" value="parking"> Parking - $10/night</label>
+        <label><input type="checkbox" name="services" value="flowers"> Flowers - $25</label>
+        <label><input type="checkbox" name="services" value="welcome-basket"> Welcome Basket - $30</label>
+      </fieldset>
 
       <button class="btn booking-btn" type="submit">
         Check Availability
@@ -88,6 +119,15 @@
 
   </div>
 </div>
+
+  <section id="countdown" aria-labelledby="countdown-heading">
+    <h2 id="countdown-heading">Christmas Countdown</h2>
+    <p>Countdown to December 25, 2026</p>
+    <p id="timer" role="timer"></p>
+  </section>
+  
+  
+  
 	
     <section class="story" id="story">
       <div class="container story-grid">
@@ -333,7 +373,7 @@
         <li><a href="contact.html">Contact</a></li>
       </ul></div>
       <div><h4>Your Stay</h4><ul>
-        <li>Colorado Springs, Colorado</li><li>Check-in: 3:00 PM</li><li>Check-out: 11:00 AM</li>
+        <li>Manitou Springs, Colorado</li><li>Check-in: 3:00 PM</li><li>Check-out: 11:00 AM</li>
         <li><a href="contact.html#reservation">Plan Your Stay</a></li>
       </ul></div>
     </div>

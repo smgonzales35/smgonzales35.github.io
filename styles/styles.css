@@ -204,6 +204,52 @@ select {
   gap: 12px;
 }
 
+#countdown {
+  width: calc(100% - 2rem);
+  max-width: 38rem;
+  margin: clamp(1.5rem, 4vw, 3rem) auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--cream-dark);
+  border-top: 3px solid var(--gold);
+  border-radius: 3px;
+  background: var(--cream);
+  color: var(--text);
+  text-align: center;
+}
+
+#countdown-heading {
+  margin: 0 0 0.35rem;
+  color: var(--green-dark);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.15;
+}
+
+#countdown > p {
+  margin: 0;
+}
+
+#countdown #timer {
+  margin-top: 0.65rem;
+  color: var(--green);
+  font-size: clamp(1rem, 2.6vw, 1.375rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+}
+
+#map {
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    border: 2px solid #555;
+    margin: 20px auto;
+}
+
+
 .booking-wrap {
   position: relative;
   z-index: 10;
@@ -245,6 +291,7 @@ select {
 .booking-bar .btn {
   min-height: 48px;
 }
+
 
 .story {
   padding: 130px 0 110px;
@@ -1153,4 +1200,118 @@ section[id] {
 
 .colorado-adventures {
     padding: 120px 20px 60px;
+}
+/* Homepage reservation form */
+#quickBooking {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+#quickBooking .reservation-title {
+  margin: 0;
+  text-align: center;
+}
+
+#quickBooking .reservation-grid,
+#quickBooking .reservation-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+#quickBooking fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem;
+}
+
+#quickBooking .field {
+  margin-bottom: 0.5rem;
+}
+
+#quickBooking .field > :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#quickBooking .reservation-services label {
+  display: inline-block;
+  margin: 0.25rem 1rem 0.25rem 0;
+}
+
+#quickBooking .booking-btn {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  #quickBooking .reservation-grid,
+  #quickBooking .reservation-dates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+#quickBooking {
+  align-items: start;
+}
+
+#quickBooking legend {
+  color: var(--green-dark);
+  font-weight: bold;
+}
+
+#quickBooking .reservation-services input[type="checkbox"] {
+  width: auto;
+  height: auto;
+  padding: 0;
+  accent-color: var(--green);
+}
+
+#quickBooking .reservation-times {
+  margin: 0 0 0.75rem;
+  color: var(--green-dark);
+  font-size: 0.875rem;
+}
+
+/* Christmas countdown decorations */
+#countdown::before {
+  content: "";
+  display: block;
+  width: min(100%, 20rem);
+  height: 1rem;
+  margin: 0 auto 0.75rem;
+  background:
+    radial-gradient(ellipse at 0.4rem 0.55rem, #a93f3c 0.23rem, transparent 0.27rem) 0 0 / 3.75rem 1rem repeat-x,
+    radial-gradient(ellipse at 0.4rem 0.55rem, var(--gold) 0.23rem, transparent 0.27rem) 1.25rem 0 / 3.75rem 1rem repeat-x,
+    radial-gradient(ellipse at 0.4rem 0.55rem, var(--sage) 0.23rem, transparent 0.27rem) 2.5rem 0 / 3.75rem 1rem repeat-x,
+    linear-gradient(var(--green), var(--green)) 0 0.22rem / 100% 1px no-repeat;
+}
+
+#countdown-heading::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 1em;
+  margin-inline-end: 0.28em;
+  vertical-align: -0.08em;
+  background:
+    radial-gradient(circle at 50% 25%, var(--gold) 0.05em, transparent 0.075em),
+    radial-gradient(circle at 39% 56%, #d8766d 0.05em, transparent 0.075em),
+    radial-gradient(circle at 65% 70%, var(--gold) 0.05em, transparent 0.075em),
+    linear-gradient(var(--green) 84%, var(--brown) 84%);
+  clip-path: polygon(50% 0, 75% 36%, 64% 36%, 88% 62%, 75% 62%, 100% 85%, 59% 85%, 59% 100%, 41% 100%, 41% 85%, 0 85%, 25% 62%, 12% 62%, 36% 36%, 25% 36%);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+}
+
+#map {
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    border: 2px solid #555;
+    margin: 20px auto;
 }

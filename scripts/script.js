@@ -273,3 +273,5 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!modal.hidden && image.naturalWidth) updateImage();
   });
 });
+
+
